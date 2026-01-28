@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<form class="form" onsubmit="return validateform()">
+    <h1>Validation - Form</h1>
+
+    <p>Name:</p>
+    <input type="text" id="name" placeholder="Enter your Name">
+    <span class="error" id="nameError"></span>
+
+    <p>Email:</p>
+    <input type="email" id="email" placeholder="Enter your Email id">
+    <span class="error" id="emailError"></span>
+
+    <p>Password:</p>
+    <input type="password" id="pwd" placeholder="Enter your Password">
+    <span class="error" id="pwdError"></span>
+
+    <p>Re-Enter Password:</p>
+    <input type="password" id="cpwd" placeholder="Confirm your Entered Password">
+    <span class="error" id="cpwdError"></span>
+
+    <p>Number:</p>
+    <input type="text" id="no" placeholder="Enter your Number">
+    <span class="error" id="noError"></span>
+
+    <p>Gender:</p>
+    <input type="radio" name="gender" id="male" value="male"> Male
+    <input type="radio" name="gender" id="female" value="female"> Female <br>
+    <span class="error" id="genderError"></span>
+
+    <br>
+    <input type="checkbox" id="terms">
+    <label for="terms">I agree to the Terms and Conditions</label><br>
+    <span class="error" id="termsError"></span>
+
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateform() {
+    let valid = true;
+
+    document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pwd = document.getElementById("pwd").value;
+    const cpwd = document.getElementById("cpwd").value;
+    const no = document.getElementById("no").value.trim();
+    const male = document.getElementById("male").checked;
+    const female = document.getElementById("female").checked;
+    const terms = document.getElementById("terms").checked;
+
+    const nameRegex = /^[A-Za-z ]{3,}$/;
+    const emailRegex = /^[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    const phoneRegex = /^[0-9]{10}$/;
+
+    if (!name) {
+        nameError.textContent = "Name is required";
+        valid = false;
+    } else if (!nameRegex.test(name)) {
+        nameError.textContent = "Only alphabets & spaces (min 3)";
+        valid = false;
+    }
+
+    if (!email) {
+        emailError.textContent = "Email is required";
+        valid = false;
+    } else if (!emailRegex.test(email)) {
+        emailError.textContent = "Invalid email format";
+        valid = false;
+    }
+
+    if (!pwd) {
+        pwdError.textContent = "Password is required";
+        valid = false;
+    } else if (!passwordRegex.test(pwd)) {
+        pwdError.textContent = "Min 8 chars, uppercase, lowercase, number & special char";
+        valid = false;
+    }
+
+    if (!cpwd) {
+        cpwdError.textContent = "Confirm your password";
+        valid = false;
+    } else if (pwd !== cpwd) {
+        cpwdError.textContent = "Passwords do not match";
+        valid = false;
+    }
+
+    if (!no) {
+        noError.textContent = "Number is required";
+        valid = false;
+    } else if (!phoneRegex.test(no)) {
+        noError.textContent = "Enter 10-digit number";
+        valid = false;
+    }
+
+    if (!male && !female) {
+        genderError.textContent = "Select gender";
+        valid = false;
+    }
+
+    if (!terms) {
+        termsError.textContent = "You must agree to terms";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Form submitted successfully!");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
